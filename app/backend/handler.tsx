@@ -69,7 +69,9 @@ export function handler(template: string) {
     router.get(toExpress(path), async (req, res) => {
       const params = req.params as Record<string, string>;
       const user = await getUser(req);
-      const data = (await loaders[path]?.({ params, query: req.query, user, req })) ?? null;
+      const loaded = (await loaders[path]?.({ params, query: req.query, user, req })) ?? null;
+      // Make dates plain text, so server and browser render the same thing.
+      const data = JSON.parse(JSON.stringify(loaded));
       send(req, res, { status: 200, route: path, data, params, user });
     });
   }

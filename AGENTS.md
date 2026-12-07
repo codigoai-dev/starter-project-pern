@@ -99,7 +99,7 @@ Only when yours can't work without it, or uses its data.
   It exports `metadata = { title, description, indexable? }`, or `meta({ data, params })`.
 - It renders on the server and again in the browser, so no `window` or random values during render.
 - A loader: `export default async function load({ params, query, user, req })`. Its result is sent to the browser:
-  return only what the page may show. Not found or not allowed: `throw new HttpError(404)` (`core/backend/http`).
+  return only what the page may show (it arrives as JSON: dates are strings). Not found or not allowed: `throw new HttpError(404)` (`core/backend/http`).
 - Frontend never imports backend code (types are fine).
 - An API handler is Express: `export async function POST(req, res)`. A plain `<form method="post">` or `fetch` calls it;
   after a form post, `res.redirect(303, '/page')`.
